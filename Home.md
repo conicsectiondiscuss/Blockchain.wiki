@@ -22,7 +22,19 @@ sudo apt-get install npm
 ```
 ## 4.Truffle
 The codes of installing are as follows.
-
+```
+npm install -g truffle@5.0.1                   
+mkdir newfile                                  
+cd newfile                      
+truffle init
+```
+```
+/*Different version may causes the conflict between the solidity codes 
+    of smart  contracts and the version of solcjs.*/
+/*In general,if we use npm to install documents,we should execute"npm init".
+    However,it will generate the file"package.json" and has an influence on the 
+    installing of truffle seeing that the "truffle init"should be executed in an empty file.*/
+```
 If you have been in the obstacles as follows,please read the rest carefully.
 ```
 Error: Error: Error: Error making request to https://raw.githubusercontent.com/truffle-box/drizzle-box/master/truffle-box.json.
@@ -63,3 +75,35 @@ Got error: connect ECONNREFUSED 185.199.110.133:443.
 Truffle v5.0.1 (core: 5.0.1)
 Node v10.19.0
 ```
+To begin with:
+```
+sudo nano etc/hosts
+
+```
+Open the edit interface.
+Then, search for the IP of raw.githubusercontent.com by entering into 
+[IPAddress.com](https://www.ipaddress.com/ip-lookup)
+and add it to the file"hosts".If there are more than one IP,you need to try one by one.
+Moreover,use your mobile's wifi and return to the "newfile".
+```                  
+truffle init
+```
+You may still fail and see the errors above.It doesn't matter.Just try once more and you will discover <br>
+the same codes and the same network will lead to the different returns.Just do it.<br>
+If you succeed,you will see it as follows.
+```
+ Preparing to download
+✔ Downloading
+✔ Cleaning up temporary files
+✔ Setting up box
+
+Unbox successful. Sweet!
+
+Commands:
+
+  Compile:        truffle compile
+  Migrate:        truffle migrate
+  Test contracts: truffle test
+  Run dev server: npm run dev
+```
+
